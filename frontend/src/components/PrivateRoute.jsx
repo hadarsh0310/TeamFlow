@@ -1,0 +1,19 @@
+import PropTypes from "prop-types";
+import { useSelector } from "react-redux";
+import { Navigate } from "react-router-dom";
+
+const PrivateRoute = ({ children }) => {
+	const auth = useSelector((store) => store.auth);
+
+	if (!auth) {
+		return <Navigate to="/login" />;
+	}
+
+	return children;
+};
+
+PrivateRoute.propTypes = {
+	children: PropTypes.node.isRequired,
+};
+
+export default PrivateRoute;
